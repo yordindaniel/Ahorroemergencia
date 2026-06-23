@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$10,000 CAD — Fondo de Emergencia</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --dark: #1C1C1A;
+    --mid: #6B6660;
+    --accent: #2D6A4F;
+    --accent-light: #D8EDDF;
+    --amber: #B5834A;
+    --amber-light: #F5E6D0;
+    --checked: #2D6A4F;
+    --border: #E2DDD6;
+
+    --10: #E8F4EC;
+    --20: #C9E8D2;
+    --50: #A8D5B8;
+    --100: #74BF93;
+    --200: #2D6A4F;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 52px 24px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: rgba(45, 106, 79, 0.25);
+  }
+
+  .hero-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #74BF93;
+    margin-bottom: 14px;
+  }
+
+  .hero-amount {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(56px, 16vw, 88px);
+    line-height: 1;
+    letter-spacing: -2px;
+    color: white;
+  }
+
+  .hero-currency {
+    font-size: 18px;
+    font-weight: 300;
+    color: #A0A09A;
+    margin-top: 6px;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-desc {
+    margin-top: 18px;
+    font-size: 14px;
+    color: #B0ADA8;
+    line-height: 1.6;
+    max-width: 280px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* PROGRESS SECTION */
+  .progress-section {
+    background: var(--surface);
+    margin: 0 16px;
+    margin-top: -20px;
+    border-radius: 16px;
+    padding: 24px 20px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+
+  .progress-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  .progress-amount {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--accent);
+  }
+
+  .progress-bar-bg {
+    background: var(--border);
+    border-radius: 100px;
+    height: 8px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2D6A4F, #74BF93);
+    border-radius: 100px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-sub {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--mid);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 16px 0;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--mid);
+  }
+
+  .legend-dot {
+    width: 12px; height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* GRID SECTIONS */
+  .grid-section {
+    margin: 24px 16px 0;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-total {
+    font-size: 11px;
+    color: var(--mid);
+  }
+
+  .grid {
+    display: grid;
+    gap: 6px;
+  }
+
+  .cell {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  .cell:active {
+    transform: scale(0.92);
+  }
+
+  .cell .amount {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--mid);
+    transition: color 0.15s;
+  }
+
+  .cell.checked {
+    border-color: transparent;
+  }
+
+  .cell.checked .amount {
+    color: white;
+  }
+
+  .cell.checked::after {
+    content: '✓';
+    position: absolute;
+    top: 2px; right: 4px;
+    font-size: 8px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* Color tiers */
+  .tier-10 .cell.checked  { background: #2D6A4F; }
+  .tier-20 .cell.checked  { background: #276044; }
+  .tier-30 .cell.checked  { background: #B5834A; }
+  .tier-50 .cell.checked  { background: #A07440; }
+  .tier-100 .cell.checked { background: #1C1C1A; }
+  .tier-200 .cell.checked { background: #1C1C1A; }
+
+  .tier-10  { grid-template-columns: repeat(10, 1fr); }
+  .tier-20  { grid-template-columns: repeat(10, 1fr); }
+  .tier-30  { grid-template-columns: repeat(10, 1fr); }
+  .tier-50  { grid-template-columns: repeat(5, 1fr); }
+  .tier-100 { grid-template-columns: repeat(5, 1fr); }
+  .tier-200 { grid-template-columns: repeat(5, 1fr); }
+
+  /* CONFETTI celebration */
+  .confetti-wrap {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    animation: fall 2.5s ease-in forwards;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--dark);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: transform 0.3s ease;
+    z-index: 100;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* RESET */
+  .reset-btn {
+    display: block;
+    margin: 32px auto 0;
+    background: none;
+    border: 1.5px solid var(--border);
+    color: var(--mid);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    padding: 8px 20px;
+    border-radius: 100px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+  }
+
+  .reset-btn:hover { border-color: var(--mid); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Fondo de emergencia</div>
+  <div class="hero-amount">$10,000</div>
+  <div class="hero-currency">DÓLARES CANADIENSES</div>
+  <div class="hero-desc">Marca cada casilla cuando deposites ese monto. Tu colchón financiero, construido paso a paso.</div>
+</div>
+
+<div class="progress-section">
+  <div class="progress-header">
+    <span class="progress-title">Tu progreso</span>
+    <span class="progress-amount" id="savedAmount">$0</span>
+  </div>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressBar"></div>
+  </div>
+  <div class="progress-sub">
+    <span id="progressPct">0% completado</span>
+    <span id="remaining">$10,000 restantes</span>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#2D6A4F"></div>$10 = $200</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#276044"></div>$20 = $400</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#B5834A"></div>$30 = $900</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#A07440"></div>$50 = $1,000</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#1C1C1A"></div>$100 = $3,000</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#111"></div>$200 = $4,000</div>
+</div>
+
+<!-- $10 x 20 = $200 (but we need more, let's do $10 x 20) -->
+<div class="grid-section">
+  <div class="section-header">
+    <span class="section-tag">$10 cada una</span>
+    <div class="section-line"></div>
+    <span class="section-total">20 casillas · $200</span>
+  </div>
+  <div class="grid tier-10" id="grid-10"></div>
+</div>
+
+<div class="grid-section">
+  <div class="section-header">
+    <span class="section-tag">$20 cada una</span>
+    <div class="section-line"></div>
+    <span class="section-total">20 casillas · $400</span>
+  </div>
+  <div class="grid tier-20" id="grid-20"></div>
+</div>
+
+<div class="grid-section">
+  <div class="section-header">
+    <span class="section-tag">$30 cada una</span>
+    <div class="section-line"></div>
+    <span class="section-total">30 casillas · $900</span>
+  </div>
+  <div class="grid tier-30" id="grid-30"></div>
+</div>
+
+<div class="grid-section">
+  <div class="section-header">
+    <span class="section-tag">$50 cada una</span>
+    <div class="section-line"></div>
+    <span class="section-total">20 casillas · $1,000</span>
+  </div>
+  <div class="grid tier-50" id="grid-50"></div>
+</div>
+
+<div class="grid-section">
+  <div class="section-header">
+    <span class="section-tag">$100 cada una</span>
+    <div class="section-line"></div>
+    <span class="section-total">30 casillas · $3,000</span>
+  </div>
+  <div class="grid tier-100" id="grid-100"></div>
+</div>
+
+<div class="grid-section">
+  <div class="section-header">
+    <span class="section-tag">$200 cada una</span>
+    <div class="section-line"></div>
+    <span class="section-total">20 casillas · $4,000</span>
+  </div>
+  <div class="grid tier-200" id="grid-200"></div>
+</div>
+
+<button class="reset-btn" onclick="resetAll()">Reiniciar progreso</button>
+
+<div class="toast" id="toast"></div>
+<div class="confetti-wrap" id="confettiWrap"></div>
+
+<script>
+  const TIERS = [
+    { id: 'grid-10',  amount: 10,  count: 20 },
+    { id: 'grid-20',  amount: 20,  count: 20 },
+    { id: 'grid-30',  amount: 30,  count: 30 },
+    { id: 'grid-50',  amount: 50,  count: 20 },
+    { id: 'grid-100', amount: 100, count: 30 },
+    { id: 'grid-200', amount: 200, count: 20 },
+  ];
+
+  const GOAL = 10000;
+  const STATE_KEY = 'emergencia10k_v1';
+
+  function loadState() {
+    try { return JSON.parse(localStorage.getItem(STATE_KEY)) || {}; } catch { return {}; }
+  }
+
+  function saveState(state) {
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  }
+
+  let state = loadState();
+
+  function cellKey(tierId, index) { return `${tierId}_${index}`; }
+
+  function buildGrids() {
+    TIERS.forEach(tier => {
+      const grid = document.getElementById(tier.id);
+      grid.innerHTML = '';
+      for (let i = 0; i < tier.count; i++) {
+        const key = cellKey(tier.id, i);
+        const cell = document.createElement('div');
+        cell.className = 'cell' + (state[key] ? ' checked' : '');
+        cell.innerHTML = `<span class="amount">$${tier.amount}</span>`;
+        cell.addEventListener('click', () => toggle(cell, key, tier.amount));
+        grid.appendChild(cell);
+      }
+    });
+    updateProgress();
+  }
+
+  function toggle(cell, key, amount) {
+    state[key] = !state[key];
+    cell.classList.toggle('checked', state[key]);
+    saveState(state);
+    updateProgress();
+    showToast(state[key]
+      ? `+$${amount} CAD guardado 💚`
+      : `-$${amount} CAD desmarcado`);
+  }
+
+  function updateProgress() {
+    let total = 0;
+    TIERS.forEach(tier => {
+      for (let i = 0; i < tier.count; i++) {
+        if (state[cellKey(tier.id, i)]) total += tier.amount;
+      }
+    });
+
+    const pct = Math.min((total / GOAL) * 100, 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('savedAmount').textContent = '$' + total.toLocaleString('es-MX') + ' CAD';
+    document.getElementById('progressPct').textContent = pct.toFixed(1) + '% completado';
+    document.getElementById('remaining').textContent = '$' + Math.max(GOAL - total, 0).toLocaleString('es-MX') + ' restantes';
+
+    if (total >= GOAL) launchConfetti();
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+
+  function launchConfetti() {
+    const wrap = document.getElementById('confettiWrap');
+    wrap.innerHTML = '';
+    const colors = ['#2D6A4F','#74BF93','#B5834A','#F5E6D0','#1C1C1A','#FFFFFF'];
+    for (let i = 0; i < 60; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.top = '-10px';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.animationDelay = Math.random() * 1.5 + 's';
+      p.style.width = (Math.random() * 8 + 5) + 'px';
+      p.style.height = (Math.random() * 8 + 5) + 'px';
+      wrap.appendChild(p);
+    }
+    setTimeout(() => wrap.innerHTML = '', 3000);
+  }
+
+  function resetAll() {
+    if (!confirm('¿Reiniciar todo tu progreso? Esta acción no se puede deshacer.')) return;
+    state = {};
+    saveState(state);
+    buildGrids();
+    showToast('Progreso reiniciado');
+  }
+
+  buildGrids();
+</script>
+</body>
+</html>
